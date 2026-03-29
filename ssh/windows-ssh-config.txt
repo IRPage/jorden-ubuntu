@@ -1,0 +1,75 @@
+═══════════════════════════════════════════════════════════════
+  Windows SSH Client Konfigurasie vir Jorden se Ubuntu
+═══════════════════════════════════════════════════════════════
+
+Lêerplek: C:\Users\[JOU_GEBRUIKERSNAAM]\.ssh\config
+(Skep die lêer as dit nie bestaan nie)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OPSIE 1: Standaard Poort 22
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Host jordan-ubuntu
+    HostName 192.168.2.62
+    User jorden
+    Port 22
+    IdentityFile ~/.ssh/id_ed25519
+    ServerAliveInterval 60
+    ServerAliveCountMax 3
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+OPSIE 2: Nie-standaard Poort 2222 (Meer Veilig)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Host jordan-ubuntu
+    HostName 192.168.2.62
+    User jorden
+    Port 2222
+    IdentityFile ~/.ssh/id_ed25519
+    ServerAliveInterval 60
+    ServerAliveCountMax 3
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+HOE OM TE GEBRUIK
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Stap 1: Genereer SSH sleutel op Windows (PowerShell):
+    ssh-keygen -t ed25519 -f $env:USERPROFILE\.ssh\id_ed25519
+
+Stap 2: Kopieer publieke sleutel na Ubuntu:
+    type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh jorden@192.168.2.62 "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys"
+
+Stap 3: Skep die config lêer:
+    - Maak Kladblok (Notepad) oop as Administrateur
+    - Stoor as: C:\Users\[JOU_NAAM]\.ssh\config
+    - Plak een van die konfigurasie blokke hierbo
+
+Stap 4: Verbind:
+    ssh jordan-ubuntu
+
+OF direk:
+    ssh -i %USERPROFILE%\.ssh\id_ed25519 jorden@192.168.2.62
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+VINNIGE VERBINDING (sonder config lêer)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PowerShell / CMD:
+    ssh jorden@192.168.2.62
+
+Met spesifieke sleutel:
+    ssh -i %USERPROFILE%\.ssh\id_ed25519 jorden@192.168.2.62
+
+Met nie-standaard poort:
+    ssh -p 2222 jorden@192.168.2.62
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+LÊEROORDRAG (SCP)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Stuur lêer na Ubuntu:
+    scp lêer.txt jordan-ubuntu:~/
+
+Laai lêer van Ubuntu af:
+    scp jordan-ubuntu:~/lêer.txt .
+
+Stuur gids:
+    scp -r C:\Projects\ jordan-ubuntu:~/projects/

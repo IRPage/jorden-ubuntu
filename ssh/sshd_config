@@ -1,0 +1,68 @@
+# SSH Bediener Konfigurasie - Geharde Opstelling
+# Vir Jorden se Ubuntu Rekenaar
+# Gegenereer: 2026-03-29
+
+# ─── POORT ────────────────────────────────────────────────────────────────────
+# Gebruik POORT 22 (standaard) OF 2222 (nie-standaard, meer veilig)
+# Kommentaar/dekommentaar die reël wat jy wil gebruik:
+Port 22
+#Port 2222
+
+# ─── ADRES ────────────────────────────────────────────────────────────────────
+AddressFamily any
+ListenAddress 0.0.0.0
+ListenAddress ::
+
+# ─── PROTOKOL ─────────────────────────────────────────────────────────────────
+Protocol 2
+
+# ─── SLEUTELLÊERS ─────────────────────────────────────────────────────────────
+HostKey /etc/ssh/ssh_host_rsa_key
+HostKey /etc/ssh/ssh_host_ecdsa_key
+HostKey /etc/ssh/ssh_host_ed25519_key
+
+# ─── STAWING ──────────────────────────────────────────────────────────────────
+# Deaktiveer wagwoord-stawing (gebruik slegs SSH sleutels)
+PasswordAuthentication no
+PermitEmptyPasswords no
+ChallengeResponseAuthentication no
+
+# Aktiveer slegs sleutelgebaseerde stawing
+PubkeyAuthentication yes
+AuthorizedKeysFile .ssh/authorized_keys
+
+# Deaktiveer root login
+PermitRootLogin no
+
+# ─── SEKURITEIT ───────────────────────────────────────────────────────────────
+MaxAuthTries 3
+MaxSessions 10
+LoginGraceTime 60
+
+# Deaktiveer onnodige funksies
+X11Forwarding no
+AllowTcpForwarding no
+AllowAgentForwarding no
+PermitTunnel no
+GatewayPorts no
+
+# Deaktiveer verouderde stawing metodes
+KerberosAuthentication no
+GSSAPIAuthentication no
+UsePAM yes
+
+# ─── VERBINDING ───────────────────────────────────────────────────────────────
+# Verbreek dooie verbindings na 5 minute
+ClientAliveInterval 300
+ClientAliveCountMax 3
+TCPKeepAlive yes
+
+# ─── INSKRYWING ───────────────────────────────────────────────────────────────
+SyslogFacility AUTH
+LogLevel INFO
+
+# ─── BANNER ───────────────────────────────────────────────────────────────────
+Banner /etc/ssh/ssh_banner
+
+# ─── SUBSISTEME ───────────────────────────────────────────────────────────────
+Subsystem sftp /usr/lib/openssh/sftp-server
